@@ -54,8 +54,8 @@ export default function Overview() {
 
           <div ref={statsRef} className="reveal grid grid-cols-2 gap-4">
             {stats.map((s) => (
-              <div key={s.l} className="bg-paper2 p-6 border border-black/[.06]">
-                <div className="font-display text-[28px] font-semibold text-flame1 ltr-content">{s.n}</div>
+              <div key={s.l} className="bg-white p-6 rounded-[14px] border border-ink/[.08] shadow-[0_10px_24px_-20px_rgba(0,27,56,.35)]">
+                <div className="font-display text-[30px] font-bold tracking-[-0.02em] text-navy ltr-content">{s.n}</div>
                 <div className="text-[12.5px] tracking-wide uppercase text-inksoft mt-1.5">{s.l}</div>
               </div>
             ))}

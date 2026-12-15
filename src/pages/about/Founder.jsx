@@ -33,11 +33,6 @@ export default function Founder() {
 
       <section className="bg-paper py-16 md:py-24">
         <div className="max-w-[900px] mx-auto px-8 text-center">
-          <div className="flex items-center justify-center gap-3 mb-[18px]">
-            <span className="inline-flex items-center justify-center px-2.5 py-1 text-[11px] font-bold tracking-[.08em] uppercase text-flame1 border border-flame1/40 bg-flame1/[.06] rounded ltr-content">
-              {tx("pages.about.founder.badge", lang, "MD-01", ar.badge)}
-            </span>
-          </div>
           <div className="sec-head sec-head-center">
             {tx("pages.about.founder.badgeLabel", lang, "Message from the Founder", ar.badgeLabel)}
           </div>
@@ -49,7 +44,7 @@ export default function Founder() {
         </div>
 
         <div ref={ref} className="reveal max-w-[1080px] mx-auto px-8 mt-14">
-          <div className="relative bg-white border border-ink/[.08] rounded-lg shadow-[0_30px_60px_-30px_rgba(19,28,51,.18)] px-8 py-10 md:px-16 md:py-14">
+          <div className="relative bg-white border border-ink/[.08] rounded-lg shadow-[0_30px_60px_-30px_rgba(16,35,63,.18)] px-8 py-10 md:px-16 md:py-14">
             <span
               className="absolute top-6 left-6 md:top-8 md:left-10 font-display text-[110px] md:text-[140px] leading-none text-flame1/[.08] select-none pointer-events-none"
               aria-hidden="true"

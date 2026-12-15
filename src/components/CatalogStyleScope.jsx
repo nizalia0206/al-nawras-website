@@ -13,6 +13,7 @@ const SHEETS = [
   "/catalog-styles/extra.css",
   "/catalog-styles/luxury.css",
   "/catalog-styles/motion.css",
+  "/catalog-styles/premium.css",
 ];
 
 export default function CatalogStyleScope({ children }) {

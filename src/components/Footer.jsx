@@ -20,7 +20,7 @@ export default function Footer() {
           className="absolute inset-0 z-0"
           style={{
             background:
-              "radial-gradient(ellipse 900px 500px at 82% 10%, rgba(238,108,47,.22), transparent 60%), radial-gradient(ellipse 700px 500px at 10% 0%, rgba(147,161,194,.14), transparent 60%)",
+              "radial-gradient(ellipse 900px 500px at 82% 10%, rgba(200,22,29,.22), transparent 60%), radial-gradient(ellipse 700px 500px at 10% 0%, rgba(147,161,194,.14), transparent 60%)",
           }}
         />
         <div className="relative z-[1] max-w-[1280px] mx-auto px-8 py-12 md:py-14 flex flex-col md:flex-row items-center md:items-center justify-between gap-6 text-center md:text-left">
@@ -44,7 +44,7 @@ export default function Footer() {
               <img
                 src={s.logo_footer || logoFooterLight}
                 alt="Al Nawras Safety & Security Systems LLC"
-                className="block h-auto w-[240px] max-w-full"
+                className="block h-auto w-[280px] max-w-full"
               />
             </Link>
             <p className="text-[13.5px] leading-[1.75] text-white/60 max-w-[34ch]">

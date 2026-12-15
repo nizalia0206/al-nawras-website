@@ -3,7 +3,7 @@ import PageHeader from "../../components/PageHeader";
 import SystemsSubNav from "../../components/SystemsSubNav";
 import SystemSections from "../../components/SystemSections";
 import { useLanguage } from "../../context/LanguageContext";
-import fireFightingEnv from "../../assets/hero/fire-fighting-env.png";
+import fireFightingEnv from "../../assets/page-headers/systems/fire-fighting.jpg";
 
 const S = "/assets/systems/fire-fighting/";
 
@@ -23,6 +23,7 @@ export default function FireFighting() {
     <>
       <PageHeader
         image={fireFightingEnv}
+        brandBg
         eyebrow={tx("pages.systems.fireFighting.systems_solutions", (isAr ? "ar" : "en"), "Systems & Solutions", "الأنظمة والحلول")}
         eyebrowClassName="!text-[16px] sm:!text-[17px] !font-extrabold"
         title={tx("pages.systems.fireFighting.firefighting_systems", (isAr ? "ar" : "en"), "Firefighting Systems", "أنظمة مكافحة الحريق")}

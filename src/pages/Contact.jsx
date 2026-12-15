@@ -164,7 +164,7 @@ export default function Contact() {
                     ))}
                   </select>
                 </div>
-                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", insetInlineStart: 0, top: 0, clipPath: "inset(50%)", overflow: "hidden", whiteSpace: "nowrap", pointerEvents: "none", width: 1, height: 1, opacity: 0 }} />
                 <div className="field"><label>{tx("pages.contact.message", lang, "Message *", ar.message)}</label><textarea name="Message" required placeholder={tx("pages.contact.messagePlaceholder", lang, "Tell us about your project…", ar.messagePlaceholder)} /></div>
                 <button type="submit" className="btn btn-primary btn-block" disabled={sending}>
                   {sending

@@ -51,27 +51,12 @@ export default function AskAI() {
         className="fixed z-40"
         style={{ left: "24px", bottom: "24px" }}
       >
-        {!open && (
-          <>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full bg-flame1/70"
-              style={{ animation: "askaiRing 2.2s ease-out infinite" }}
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full bg-flame2/60"
-              style={{ animation: "askaiRing 2.2s ease-out infinite", animationDelay: "0.7s" }}
-            />
-          </>
-        )}
         <button
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close Ask AI" : "Ask AI a question"}
-          className="relative flex items-center gap-2 rounded-full bg-gradient-to-br from-flame1 to-flame2 text-white pl-3.5 pr-4 py-3 font-body text-[13.5px] font-semibold tracking-wide"
-          style={{ animation: "askaiGlowShift 2.6s ease-in-out infinite" }}
+          className="relative flex items-center gap-2 rounded-full bg-navy text-white pl-3.5 pr-4 py-3 font-body text-[13.5px] font-semibold tracking-wide border border-white/10 shadow-[0_10px_24px_-10px_rgba(0,27,56,.55)] transition-[background-color,transform] duration-200 hover:bg-navydeep hover:-translate-y-0.5"
         >
-          <SparkleIcon width="18" height="18" />
+          <SparkleIcon width="18" height="18" className="text-flame2" />
           Ask AI
         </button>
       </div>
@@ -79,7 +64,7 @@ export default function AskAI() {
       {/* Panel */}
       {open && (
         <div
-          className="fixed z-40 flex flex-col rounded-2xl bg-white shadow-[0_24px_60px_-16px_rgba(12,28,61,0.45)] border border-black/[.06] overflow-hidden"
+          className="fixed z-40 flex flex-col rounded-2xl bg-white shadow-[0_24px_60px_-16px_rgba(0,42,84,0.45)] border border-black/[.06] overflow-hidden"
           style={{
             left: "24px",
             bottom: "88px",

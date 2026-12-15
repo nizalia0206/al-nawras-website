@@ -127,7 +127,7 @@ export default function CategoryShowcase() {
           <span
             className="absolute right-[6%] top-1/2 -translate-y-1/2 w-[52%] h-[80%] rounded-full blur-[90px] opacity-60"
             style={{
-              background: "radial-gradient(circle, rgba(255,91,30,.32), rgba(255,176,32,.10) 60%, transparent 75%)",
+              background: "radial-gradient(circle, rgba(200,22,29,.32), rgba(200,22,29,.10) 60%, transparent 75%)",
               animation: i === active ? "pulseGlow 5s ease-in-out infinite" : "none",
             }}
           />

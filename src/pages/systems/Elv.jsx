@@ -6,7 +6,7 @@ import { elvImages } from "../../data/systemImages";
 import { useLanguage } from "../../context/LanguageContext";
 import useSystemImages from "../../hooks/useSystemImages";
 import { systemsPages, systemImageCaptionsAr } from "../../i18n/pagesAr";
-import elvCctv from "../../assets/hero/elv-cctv.jpg";
+import elvCctv from "../../assets/page-headers/systems/elv.jpg";
 
 export default function Elv() {
   const { lang } = useLanguage();
@@ -28,6 +28,7 @@ export default function Elv() {
     <>
       <PageHeader
         image={elvCctv}
+        brandBg
         eyebrow={tx("pages.systems.elv.systems_solutions", lang, "Systems & Solutions", "الأنظمة والحلول")}
         eyebrowClassName="!text-[16px] sm:!text-[17px] !font-extrabold"
         title={tx("pages.systems.elv.title", lang, "ELV Systems", ar.title)}

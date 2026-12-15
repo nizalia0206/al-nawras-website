@@ -36,6 +36,7 @@ export const PROJECT_HEADER_IMAGES = {
   "ELV Section": elv,
 };
 
+// Official AL NAWRAS partner backgrounds (Dec 2026) — one per partner page.
 // keys match the supplier ids in data/products.js
 // "all" (no brand selected) uses the general Fire, Life Safety & ICT catalog banner
 export const BRAND_HEADER_IMAGES = {

@@ -8,7 +8,7 @@ export default function FreeConsultationTab() {
   return (
     <a
       href="/contact"
-      className="hidden md:flex fixed z-[150] items-center justify-center gap-2 bg-gradient-to-b from-flame1 to-flame2 text-white font-display text-[12.5px] font-semibold tracking-[.18em] uppercase px-3 py-5 shadow-flame hover:brightness-105 transition-all duration-300"
+      className="hidden md:flex fixed z-[150] items-center justify-center gap-2 bg-flame1 hover:bg-ember transition-colors text-white font-display text-[12.5px] font-semibold tracking-[.18em] uppercase px-3 py-5 shadow-[0_8px_20px_-10px_rgba(0,27,56,.5)] hover:brightness-105 transition-all duration-300"
       style={{
         [lang === "ar" ? "left" : "right"]: 0,
         top: "50%",

@@ -3,7 +3,7 @@ import PageHeader from "../../components/PageHeader";
 import SystemsSubNav from "../../components/SystemsSubNav";
 import SystemSections from "../../components/SystemSections";
 import { useLanguage } from "../../context/LanguageContext";
-import fireAlarmEnv from "../../assets/hero/fire-alarm-env.png";
+import fireAlarmEnv from "../../assets/page-headers/systems/fire-alarm-voice-evacuation.jpg";
 
 const S = "/assets/systems/";
 
@@ -22,6 +22,7 @@ export default function FireAlarm() {
     <>
       <PageHeader
         image={fireAlarmEnv}
+        brandBg
         eyebrow={tx("pages.systems.fireAlarm.systems_solutions", (isAr ? "ar" : "en"), "Systems & Solutions", "الأنظمة والحلول")}
         eyebrowClassName="!text-[16px] sm:!text-[17px] !font-extrabold"
         title={tx("pages.systems.fireAlarm.fire_alarm_voice_evacuation_systems", (isAr ? "ar" : "en"), "Fire Alarm & Voice Evacuation Systems", "أنظمة إنذار الحريق والإخلاء الصوتي")}

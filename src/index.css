@@ -8,7 +8,7 @@
 
 html { scroll-behavior: smooth; }
 body { @apply bg-paper text-ink font-body antialiased; overflow-x: hidden; }
-::selection { background: #ff5b1e; color: #fff; }
+::selection { background: #c8161d; color: #fff; }
 
 .display { @apply font-display uppercase tracking-wide; }
 
@@ -26,7 +26,7 @@ html.lang-ar .font-body {
 }
 html.lang-ar .font-display,
 html.lang-ar .display {
-  font-family: 'Cairo', 'Oswald', sans-serif;
+  font-family: 'Cairo', 'Montserrat', sans-serif;
   letter-spacing: 0;
 }
 /* Arabic script has no meaningful uppercase transform */
@@ -50,8 +50,13 @@ html.lang-ar .counter-number {
   @apply flex items-center gap-[10px] text-[12.5px] tracking-[.2em] uppercase text-flame1 font-bold mb-[18px];
 }
 .sec-eyebrow::before{ content:none; }
-/* larger eyebrow for the hero slides and page banners (e.g. "Firefighting Systems") */
-.sec-eyebrow-lg{ font-size: 15px; letter-spacing: .16em; }
+/* larger eyebrow for the hero slides and page banners (e.g. "Firefighting Systems").
+   These sit on photos, so the text is white with a short corporate-red dash in front
+   (small red text on a dark photo does not read well). */
+.sec-eyebrow-lg{ font-size: 15px; letter-spacing: .16em; color: #fff !important; display: inline-flex; align-items: center; gap: 12px; }
+.sec-eyebrow-lg::before{ content: "" !important; display: inline-block; width: 28px; height: 3px; border-radius: 2px; background: #c8161d; flex: none; }
+/* centred hero label wraps on phones — drop the dash there so it doesn't float on its own */
+@media (max-width: 640px){ #home .sec-eyebrow-lg::before{ display: none; } }
 @media (min-width: 768px){ .sec-eyebrow-lg{ font-size: 18px; } }
 
 /* =========================================================================
@@ -63,15 +68,26 @@ html.lang-ar .counter-number {
    ========================================================================= */
 .sec-head{
   display: block;
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .03em;
-  color: #ee6c2f;
+  color: #002a54;            /* brand navy */
   font-size: clamp(30px, 4.2vw, 46px);
   line-height: 1.05;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
+/* short corporate-red accent bar under every section headline */
+.sec-head::after{
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 12px;
+  background: #c8161d;
+  border-radius: 2px;
+}
+.sec-head-center::after{ margin-left: auto; margin-right: auto; }
 h1.sec-sub, h2.sec-sub, h3.sec-sub, p.sec-sub, .sec-sub{
   font-family: 'Inter', sans-serif;
   font-weight: 700;
@@ -79,20 +95,22 @@ h1.sec-sub, h2.sec-sub, h3.sec-sub, p.sec-sub, .sec-sub{
   letter-spacing: 0;
   font-size: clamp(16.5px, 1.6vw, 20px);
   line-height: 1.45;
-  color: #131c33;
+  color: #10233f;
   margin: 0;
 }
 .sec-head-center{ text-align: center; }
-html.lang-ar .sec-head{ font-family: 'Cairo', 'Oswald', sans-serif; letter-spacing: 0; }
+.text-center .sec-head::after, [class*="text-center"] > .sec-head::after{ margin-left: auto; margin-right: auto; }
+html.lang-ar .sec-head{ font-family: 'Cairo', 'Montserrat', sans-serif; letter-spacing: 0; }
 html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
 
 .btn{
   @apply inline-flex items-center gap-2 px-[26px] py-3 text-[13.5px] font-semibold tracking-[.02em] rounded-full transition-all duration-300 whitespace-nowrap;
 }
-.btn-flame{ @apply text-white shadow-flame; background: linear-gradient(135deg,#f28a45,#ee6c2f); }
-.btn-flame:hover{ transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(238,108,47,.7); }
-.btn-ghost{ @apply border border-white/20 text-steellight; }
-.btn-ghost:hover{ @apply border-flame2 text-white; }
+/* primary call to action: solid corporate red, crisp shadow (no glow) */
+.btn-flame{ color: #fff; background: #c8161d; box-shadow: 0 6px 16px -8px rgba(158,16,22,.6); }
+.btn-flame:hover{ background: #9e1016; transform: translateY(-1px); box-shadow: 0 10px 20px -10px rgba(158,16,22,.7); }
+.btn-ghost{ @apply border border-white/30 text-white; background: rgba(255,255,255,.04); backdrop-filter: blur(4px); }
+.btn-ghost:hover{ background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.6); }
 .btn-dark{ @apply bg-ink text-white; }
 .btn-dark:hover{ background:#000; }
 
@@ -100,7 +118,7 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
 .svc-card{
   @apply relative bg-white border border-ink/[.08] rounded-md p-8 flex flex-col transition-all duration-300;
 }
-.svc-card:hover{ @apply border-flame1/40 -translate-y-1 shadow-[0_20px_40px_-18px_rgba(238,108,47,.35)]; }
+.svc-card:hover{ @apply border-flame1/40 -translate-y-1 shadow-[0_20px_40px_-18px_rgba(200,22,29,.35)]; }
 .svc-card.is-active{ @apply bg-gradient-to-br from-flame1 to-ember border-transparent text-white shadow-flame; }
 .svc-card.is-active .svc-icon{ @apply text-white; }
 .svc-card.is-active .svc-desc{ @apply text-white/85; }
@@ -123,22 +141,22 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
 .accent-tile{ position: relative; overflow: hidden; }
 .accent-tile::after{
   content:''; position:absolute; left:0; right:0; bottom:0; height:3px;
-  background: linear-gradient(90deg,#ff5b1e,#ffb020);
+  background: linear-gradient(90deg,#c8161d,#c8161d);
   transform: scaleX(0); transform-origin: left;
   transition: transform .35s var(--ease);
 }
 .accent-tile:hover::after{ transform: scaleX(1); }
 .accent-tile:hover{
-  border-color: rgba(238,108,47,.4);
+  border-color: rgba(200,22,29,.4);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -18px rgba(238,108,47,.35);
+  box-shadow: 0 20px 40px -18px rgba(200,22,29,.35);
 }
 /* dark-background variant (project teaser tiles) — same underline + a glow
    suited to a dark card instead of a light one */
 .accent-tile-dark:hover{
-  border-color: rgba(238,108,47,.55);
+  border-color: rgba(200,22,29,.55);
   transform: translateY(-4px);
-  box-shadow: 0 22px 46px -16px rgba(238,108,47,.5);
+  box-shadow: 0 22px 46px -16px rgba(200,22,29,.5);
 }
 
 .arrow{ @apply w-3.5 h-3.5 transition-transform duration-300; }
@@ -172,8 +190,8 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
 
 /* slow hue drift across the Ask AI glow */
 @keyframes askaiGlowShift {
-  0%, 100% { box-shadow: 0 0 22px 4px rgba(47,111,237,.55), 0 0 44px 14px rgba(91,147,255,.28); }
-  50% { box-shadow: 0 0 30px 8px rgba(91,147,255,.65), 0 0 56px 20px rgba(47,111,237,.35); }
+  0%, 100% { box-shadow: 0 0 22px 4px rgba(0,42,84,.55), 0 0 44px 14px rgba(27,63,110,.28); }
+  50% { box-shadow: 0 0 30px 8px rgba(27,63,110,.65), 0 0 56px 20px rgba(0,42,84,.35); }
 }
 
 @keyframes floatY {
@@ -223,13 +241,13 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
   border-radius: 10px;
   overflow: hidden;
   background: #fff;
-  border: 1px solid rgba(19,28,51,.08);
+  border: 1px solid rgba(16,35,63,.08);
   transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
 }
 .industries-card:hover{
   transform: translateY(-6px);
-  border-color: rgba(238,108,47,.35);
-  box-shadow: 0 20px 40px -18px rgba(238,108,47,.3);
+  border-color: rgba(200,22,29,.35);
+  box-shadow: 0 20px 40px -18px rgba(200,22,29,.3);
 }
 .industries-card-img{
   height: 260px;
@@ -246,13 +264,13 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
 .industries-card-label{
   padding: 16px 18px;
   background: #f4f6fa;
-  border-top: 1px solid rgba(19,28,51,.06);
+  border-top: 1px solid rgba(16,35,63,.06);
 }
 .industries-card-label span{
   font-family: theme('fontFamily.body');
   font-weight: 600;
   font-size: 14.5px;
-  color: #131c33;
+  color: #10233f;
 }
 
 @media (max-width: 640px){
@@ -342,7 +360,7 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
 }
 .partners-link:hover,
 .partners-link:focus-visible{ opacity: 1; transform: scale(1.08); }
-.partners-link:focus-visible{ outline: 2px solid #ee6c2f; outline-offset: 6px; border-radius: 4px; }
+.partners-link:focus-visible{ outline: 2px solid #c8161d; outline-offset: 6px; border-radius: 4px; }
 /* each logo sets its own height via --h so wide wordmarks and compact marks
    carry a similar visual weight */
 .partners-img{
@@ -360,7 +378,7 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
   letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #131c33;
+  color: #10233f;
 }
 @media (max-width: 640px){
   .partners-marquee{ --k: 1.05; --gap: 64px; }
@@ -425,10 +443,10 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
   --my: 50%;
   --sc-radius: 18px;
   --sc-line: #e1e7ef;
-  --sc-navy: #0a1f3d;
+  --sc-navy: #002a54;
   --sc-slate: #64758a;
-  --sc-flame: #e2580f;
-  --sc-flame-dark: #c8390b;
+  --sc-flame: #c8161d;
+  --sc-flame-dark: #9e1016;
   --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   display: flex;
@@ -442,18 +460,18 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
   transform-style: preserve-3d;
   transition: transform 0.45s var(--sc-ease), box-shadow 0.45s var(--sc-ease), border-color 0.3s ease;
-  box-shadow: 0 1px 2px rgba(10, 20, 40, 0.04), 0 6px 16px rgba(10, 20, 40, 0.05);
+  box-shadow: 0 1px 2px rgba(0, 27, 56, 0.04), 0 6px 16px rgba(0, 27, 56, 0.05);
   will-change: transform;
 }
-.sys-card:focus-visible { outline: 3px solid #f2791f; outline-offset: 2px; }
+.sys-card:focus-visible { outline: 3px solid #c8161d; outline-offset: 2px; }
 .sys-card.is-hovering {
   transition: transform 0.08s linear, box-shadow 0.25s ease;
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0) scale(1.015);
-  border-color: rgba(226, 88, 15, 0.35);
+  border-color: rgba(200, 22, 29, 0.35);
   box-shadow:
-    0 1px 2px rgba(10, 20, 40, 0.05),
-    0 10px 20px -6px rgba(226, 88, 15, 0.18),
-    0 34px 54px -18px rgba(226, 88, 15, 0.3);
+    0 1px 2px rgba(0, 27, 56, 0.05),
+    0 10px 20px -6px rgba(200, 22, 29, 0.18),
+    0 34px 54px -18px rgba(200, 22, 29, 0.3);
 }
 
 /* glare that follows the cursor */
@@ -474,7 +492,7 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
 .sys-card .card-accent-line {
   position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
   border-radius: 0 0 var(--sc-radius) var(--sc-radius);
-  background: linear-gradient(90deg, #e2580f, #f2791f);
+  background: linear-gradient(90deg, #c8161d, #c8161d);
   transform: scaleX(0); transform-origin: left;
   transition: transform 0.35s var(--sc-ease);
   z-index: 3; pointer-events: none;
@@ -507,7 +525,7 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
   top: 12px;
   inset-inline-start: 12px;
   z-index: 2;
-  background: rgba(10, 20, 40, 0.82);
+  background: rgba(0, 27, 56, 0.82);
   backdrop-filter: blur(6px);
   color: #fff;
   font-size: 10.5px;
@@ -516,7 +534,7 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
   border-radius: 100px;
   letter-spacing: 0.03em;
   transform: translateZ(36px);
-  box-shadow: 0 4px 10px rgba(10, 20, 40, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 27, 56, 0.25);
 }
 .sys-card .quick-view {
   position: absolute;
@@ -525,7 +543,7 @@ html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
   z-index: 2;
   transform: translate(-50%, 10px);
   opacity: 0;
-  background: rgba(10, 20, 40, 0.88);
+  background: rgba(0, 27, 56, 0.88);
   backdrop-filter: blur(6px);
   color: #fff;
   font-size: 11.5px;
@@ -607,7 +625,7 @@ html.lang-ar .sys-card h3 { font-family: 'Cairo', 'Inter', sans-serif; }
   height: clamp(420px, calc(100vw / var(--ratio)), 80vh);
   min-height: 0;
   padding: 0 0 36px;
-  background: #0a1428;
+  background: #001b38;
   background-image: none;
   overflow: hidden;
   display: flex;
@@ -647,16 +665,113 @@ html.lang-ar .project-detail-hero-photo{
 .project-detail-hero--full .project-detail-hero-scrim{
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(10,20,40,.85) 0%, rgba(10,20,40,.45) 38%, rgba(10,20,40,0) 65%),
-    linear-gradient(180deg, rgba(10,20,40,0) 55%, rgba(10,20,40,.75) 100%);
+    linear-gradient(90deg, rgba(0,27,56,.85) 0%, rgba(0,27,56,.45) 38%, rgba(0,27,56,0) 65%),
+    linear-gradient(180deg, rgba(0,27,56,0) 55%, rgba(0,27,56,.75) 100%);
 }
 html.lang-ar .project-detail-hero--full .project-detail-hero-scrim{
   background:
-    linear-gradient(270deg, rgba(10,20,40,.85) 0%, rgba(10,20,40,.45) 38%, rgba(10,20,40,0) 65%),
-    linear-gradient(180deg, rgba(10,20,40,0) 55%, rgba(10,20,40,.75) 100%);
+    linear-gradient(270deg, rgba(0,27,56,.85) 0%, rgba(0,27,56,.45) 38%, rgba(0,27,56,0) 65%),
+    linear-gradient(180deg, rgba(0,27,56,0) 55%, rgba(0,27,56,.75) 100%);
 }
 .project-detail-hero--full .project-detail-hero-inner{ position: relative; z-index: 1; }
 .project-detail-hero--full .project-detail-hero-inner h1{ margin-top: 10px; text-shadow: 0 2px 16px rgba(0,0,0,.45); }
 @media (max-width: 640px){
   .project-detail-hero.project-detail-hero--full{ height: clamp(360px, calc(100vw / var(--ratio) + 140px), 85vh); }
+}
+
+/* =========================================================================
+   Page banners with the official AL NAWRAS section backgrounds
+   (Systems & Solutions and Partner pages). Height follows the picture's own
+   proportions (--ratio = width / height, set from the loaded image) so the
+   artwork is shown as designed; capped so very tall pictures stay compact.
+   ========================================================================= */
+.page-header-brand{
+  height: clamp(400px, calc(100vw / var(--ratio, 2.4)), min(620px, 78vh));
+}
+@media (max-width: 767px){
+  .page-header-brand{ height: auto; min-height: 380px; }
+}
+
+
+/* =========================================================================
+   PREMIUM FINISH (Dec 2026)
+   A single, consistent layer of detail on top of the brand palette:
+   type rendering, focus states, card and image treatment, carousels and
+   the hero tab bar. Layout, content and behaviour are unchanged.
+   ========================================================================= */
+
+/* --- no sideways scrolling, ever (clip keeps sticky headers working) ------- */
+html, body{ overflow-x: clip; }
+
+/* --- type rendering -------------------------------------------------------- */
+html{ -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body{ -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.font-display{ letter-spacing: -0.005em; }
+.font-display.uppercase{ letter-spacing: .01em; }
+::selection{ background: #002a54; color: #fff; }
+
+/* section headline: Montserrat ExtraBold, slightly tighter and calmer */
+.sec-head{ font-weight: 800; letter-spacing: .005em; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; }
+h1.sec-sub, h2.sec-sub, h3.sec-sub, p.sec-sub, .sec-sub{ font-weight: 600; color: #10233f; font-size: clamp(16px, 1.45vw, 19px); }
+
+/* keyboard focus: clear and on-brand everywhere */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible{
+  outline: 2px solid #c8161d; outline-offset: 3px; border-radius: 6px;
+}
+
+/* --- hero tab bar (home): clean white strip, navy text, red progress -------- */
+#home .border-t.bg-white\/85{ background: #fff; box-shadow: 0 -1px 0 rgba(0,27,56,.06), 0 8px 24px -18px rgba(0,27,56,.35); }
+#home .border-t.bg-white\/85 button span.text-\[13\.5px\]{ font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; letter-spacing: .005em; }
+html.lang-ar #home .border-t.bg-white\/85 button span.text-\[13\.5px\]{ font-family: 'Cairo', 'Inter', sans-serif; }
+
+/* --- cards: one radius, one border, one shadow, gentle lift ----------------- */
+.svc-card, .industries-card, .sys-card, .rounded-md.border.border-ink\/\[\.08\]{
+  border-radius: 14px;
+}
+.industries-card{
+  border: 1px solid rgba(0,27,56,.08);
+  box-shadow: 0 1px 2px rgba(0,27,56,.04), 0 10px 24px -18px rgba(0,27,56,.35);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.industries-card:hover{
+  transform: translateY(-4px);
+  border-color: rgba(0,42,84,.18);
+  box-shadow: 0 2px 4px rgba(0,27,56,.05), 0 22px 40px -22px rgba(0,27,56,.45);
+}
+.industries-card-img img{ transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.industries-card:hover .industries-card-img img{ transform: scale(1.04); }
+.industries-card-label span{ font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; color: #10233f; }
+html.lang-ar .industries-card-label span{ font-family: 'Cairo', 'Inter', sans-serif; }
+
+/* --- carousels: soft fade at both edges instead of a hard cut --------------- */
+.industries-marquee, .partners-scroller{
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+/* --- partner logos: calm and uniform, full colour on hover ------------------ */
+.partners-img{ filter: grayscale(1) contrast(.9); opacity: .62; transition: filter .35s ease, opacity .35s ease, transform .35s ease; }
+.partners-link:hover .partners-img, .partners-link:focus-visible .partners-img{ filter: none; opacity: 1; transform: translateY(-2px); }
+.partners-wordmark{ font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 700; color: #4a505c; letter-spacing: .02em; }
+.partners-arrow{ height: 36px !important; width: 36px !important; }
+
+/* --- About stats: four equal columns across the content width ------------- */
+.stats-grid{ display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)); }
+.stats-grid > *{ margin: 0 !important; padding: 6px 28px 4px !important; border-right: 0 !important; border-left: 1px solid rgba(0,27,56,.1); }
+.stats-grid > *:first-child{ border-left: 0; padding-left: 0 !important; }
+.stats-grid .font-display{ font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); color: #002a54; letter-spacing: -0.02em; }
+html.lang-ar .stats-grid > *{ border-left: 0; border-right: 1px solid rgba(0,27,56,.1) !important; }
+html.lang-ar .stats-grid > *:first-child{ border-right: 0 !important; padding-right: 0 !important; padding-left: 28px !important; }
+@media (max-width: 767px){
+  .stats-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 26px; }
+  .stats-grid > *:nth-child(odd){ border-left: 0; padding-left: 0 !important; }
+  html.lang-ar .stats-grid > *:nth-child(odd){ border-right: 0 !important; padding-right: 0 !important; }
+}
+
+/* --- images inside cards never flash a grey box while loading -------------- */
+img{ background-color: transparent; }
+
+/* --- motion: honour reduced-motion everywhere ------------------------------ */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }

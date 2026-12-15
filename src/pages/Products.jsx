@@ -113,7 +113,9 @@ export default function Products() {
             : [{ label: tx("pages.products.crumb", lang, "Products", ar.crumb) }]
         }
         image={brandHeaderImage(state.supplier)}
-        vivid
+        // partner pages use the official partner backgrounds; the full catalogue keeps its banner
+        brandBg={!!activeBrand}
+        vivid={!activeBrand}
       />
       <section className="bg-ambient products-hero" style={{ paddingTop: 32, paddingBottom: 32 }}>
         <div className="container">

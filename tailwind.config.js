@@ -4,33 +4,39 @@ export default {
   theme: {
     extend: {
       colors: {
-        bgdark: "#78b0d0",
-        bgdarker: "#5c93b3",
-        panel: "#8ec2dd",
-        panel2: "#6ea3c4",
-        steel: "#3d6a89",
-        steellight: "#d7e6f2",
-        flame1: "#ee6c2f",
-        flame2: "#f28a45",
-        ember: "#c8501c",
-        gold: "#f7941d",
-        paper: "#f4f6fa",
-        paper2: "#eceff5",
-        ink: "#131c33",
-        inksoft: "#4b5670",
-        navy: "#78b0d0",
-        navydeep: "#5c93b3",
-        footerdark: "#0a1e3a",
-        aiBlue1: "#2f6fed",
-        aiBlue2: "#5b93ff",
+        // AL NAWRAS brand palette (Dec 2026) — sampled from the official logo.
+        // Token names are kept from the previous theme so every component picks
+        // up the new colours without markup changes:
+        //   navy  = deep navy (primary)     flame = corporate red (secondary)
+        //   paper = white / light grey      ink   = navy-charcoal text
+        bgdark: "#002A54",     // deep navy — banners, dark sections
+        bgdarker: "#001B38",   // darker navy — overlays, footer
+        panel: "#1B3F6E",
+        panel2: "#3C5F8C",
+        steel: "#3C5F8C",
+        steellight: "#D9E1EC", // light text on navy
+        flame1: "#C8161D",     // corporate red — CTAs, highlights
+        flame2: "#E0393F",     // lighter red — text on navy, hovers
+        ember: "#9E1016",      // dark red — pressed / hover
+        gold: "#C8161D",       // was an orange accent; gradients now stay red
+        paper: "#F3F5F8",      // light grey section background
+        paper2: "#E8ECF1",
+        ink: "#10233F",        // headings / strong text (navy-charcoal)
+        inksoft: "#4A505C",    // body text (dark charcoal)
+        navy: "#002A54",
+        navydeep: "#001B38",
+        footerdark: "#001B38",
+        aiBlue1: "#002A54",
+        aiBlue2: "#1B3F6E",
       },
       fontFamily: {
-        display: ["Oswald", "sans-serif"],
+        // Montserrat = the typeface of the official logo ("SAFETY & SECURITY SYSTEMS LLC")
+        display: ["Montserrat", "Inter", "sans-serif"],
         body: ["Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       boxShadow: {
-        flame: "0 8px 24px -8px rgba(255,91,30,.55)",
+        flame: "0 6px 16px -8px rgba(158,16,22,.6)",
       },
     },
   },

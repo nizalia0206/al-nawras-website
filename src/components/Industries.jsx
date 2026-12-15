@@ -89,16 +89,11 @@ export default function Industries({ id }) {
   };
 
   const arrowCls =
-    "absolute top-1/2 -translate-y-1/2 z-[2] h-11 w-11 flex items-center justify-center rounded-full bg-white text-ink border border-ink/10 shadow-[0_10px_24px_-10px_rgba(19,28,51,.35)] transition-colors duration-300 hover:bg-flame1 hover:text-white hover:border-flame1";
+    "absolute top-1/2 -translate-y-1/2 z-[2] h-11 w-11 flex items-center justify-center rounded-full bg-white text-ink border border-ink/10 shadow-[0_10px_24px_-10px_rgba(16,35,63,.35)] transition-colors duration-300 hover:bg-flame1 hover:text-white hover:border-flame1";
 
   return (
     <section id={id} className="bg-white py-[34px] md:py-[46px] overflow-hidden border-t border-ink/[.06]">
       <div className="max-w-[1280px] mx-auto px-8">
-        <div className="flex items-center gap-3 mb-[18px]">
-          <span className="inline-flex items-center justify-center px-2.5 py-1 text-[11px] font-bold tracking-[.08em] uppercase text-flame1 border border-flame1/40 bg-flame1/[.06] rounded ltr-content">
-            {t("industries.badge")}
-          </span>
-        </div>
         <div className="sec-head">{t("industries.eyebrow")}</div>
         <h2 className="sec-sub max-w-[680px]">
           {t("industries.title")}

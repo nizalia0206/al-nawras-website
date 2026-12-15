@@ -213,7 +213,7 @@ export default function Hero() {
         className="absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 900px 500px at 78% 18%, rgba(238,108,47,.22), transparent 60%), radial-gradient(ellipse 700px 500px at 15% 6%, rgba(147,161,194,.14), transparent 60%)",
+            "radial-gradient(ellipse 900px 500px at 78% 18%, rgba(200,22,29,.22), transparent 60%), radial-gradient(ellipse 700px 500px at 15% 6%, rgba(147,161,194,.14), transparent 60%)",
         }}
       />
 
@@ -249,7 +249,7 @@ export default function Hero() {
             >
               <div className="absolute inset-0 bg-[linear-gradient(180deg,#8ec2dd_0%,#78b0d0_25%,#5c93b3_100%)]" />
 
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_25%_55%,rgba(29,58,112,.55)_0%,transparent_70%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_25%_55%,rgba(0,42,84,.55)_0%,transparent_70%)]" />
 
               {cat.intro ? (
                 <>
@@ -269,13 +269,13 @@ export default function Hero() {
                   </div>
                   {/* scrim so the white headline stays readable */}
                   <div className="absolute inset-0 bg-black/45" />
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,rgba(10,30,58,.45)_0%,transparent_75%)]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,rgba(0,27,56,.45)_0%,transparent_75%)]" />
                   {/* ambient glow — animated only on this brand slide */}
                   <span
                     className="absolute right-[6%] top-1/2 -translate-y-1/2 w-[52%] h-[80%] rounded-full blur-[90px] opacity-60"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(238,108,47,.32), rgba(247,148,29,.10) 60%, transparent 75%)",
+                        "radial-gradient(circle, rgba(200,22,29,.32), rgba(200,22,29,.10) 60%, transparent 75%)",
                       animation:
                         i === active
                           ? "pulseGlow 5s ease-in-out infinite"
@@ -307,11 +307,11 @@ export default function Hero() {
                   {/* neutral scrim — keeps the photo's real colour, enough for text contrast */}
                   <div className="absolute inset-0 bg-black/38" />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#5c93b3]/70 via-transparent to-[#5c93b3]/25" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#001b38]/70 via-transparent to-[#001b38]/25" />
                 </>
               )}
 
-              <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-[#5c93b3] to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-[#001b38] to-transparent" />
             </div>
           ))}
 
@@ -400,7 +400,7 @@ export default function Hero() {
             <div className="max-w-[720px] flex flex-col items-center">
               <div
                 key={"eyebrow-" + active}
-                className="sec-eyebrow sec-eyebrow-lg !text-flame2 !mb-3"
+                className="sec-eyebrow sec-eyebrow-lg !mb-3"
                 style={{
                   animation: "slideIn .5s var(--ease)",
                 }}
@@ -422,7 +422,7 @@ export default function Hero() {
                   />
                   <h1
                     key={"h-" + active}
-                    className="font-display font-bold uppercase leading-[1.05] text-[26px] sm:text-[34px] md:text-[42px] lg:text-[46px] max-w-[16ch] text-white text-start"
+                    className="font-display font-extrabold uppercase leading-[1.06] tracking-[-0.01em] text-[24px] sm:text-[32px] md:text-[40px] lg:text-[44px] max-w-[18ch] text-white text-start"
                     style={{
                       animation:
                         "slideIn .55s var(--ease) .05s backwards",
@@ -500,7 +500,7 @@ export default function Hero() {
                 <>
                   <h2
                     key={"h-" + active}
-                    className="font-display font-bold uppercase leading-[1.06] text-[28px] sm:text-[38px] md:text-[46px]"
+                    className="font-display font-extrabold uppercase leading-[1.08] tracking-[-0.01em] text-[26px] sm:text-[34px] md:text-[42px]"
                     style={{
                       animation:
                         "slideIn .55s var(--ease) .05s backwards",

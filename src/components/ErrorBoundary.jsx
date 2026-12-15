@@ -23,7 +23,7 @@ export default class ErrorBoundary extends Component {
           fontFamily: "system-ui, sans-serif", color: "#1a1a1a",
           background: "#fff5f5", border: "1px solid #ffb3b3", borderRadius: 12,
         }}>
-          <h2 style={{ color: "#c8390b", marginTop: 0 }}>Something broke on this page</h2>
+          <h2 style={{ color: "#9e1016", marginTop: 0 }}>Something broke on this page</h2>
           <p>This is the actual error — screenshot this and send it back:</p>
           <pre style={{
             whiteSpace: "pre-wrap", background: "#1a1a1a", color: "#ff8a80",
@@ -35,7 +35,7 @@ export default class ErrorBoundary extends Component {
             onClick={() => { this.setState({ error: null }); window.location.href = "/"; }}
             style={{
               marginTop: 16, padding: "10px 20px", borderRadius: 100, border: "none",
-              background: "#0a1f3d", color: "#fff", fontWeight: 700, cursor: "pointer",
+              background: "#002a54", color: "#fff", fontWeight: 700, cursor: "pointer",
             }}
           >
             Back to Home

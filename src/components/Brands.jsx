@@ -43,7 +43,7 @@ export default function Brands() {
               <Link
                 key={b.id}
                 to={`/products?supplier=${BRAND_TO_SUPPLIER[b.id] || ""}`}
-                className="group relative overflow-hidden bg-white border border-ink/[.08] rounded-md p-8 flex flex-col transition-all duration-300 hover:border-flame1/40 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(238,108,47,.4)]"
+                className="group relative overflow-hidden bg-white border border-ink/[.08] rounded-md p-8 flex flex-col transition-all duration-300 hover:border-flame1/40 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(200,22,29,.4)]"
               >
                 <h3 className="font-display text-[18px] uppercase tracking-wide mb-1.5">{name}</h3>
                 <div className="text-[11.5px] font-semibold uppercase tracking-[.1em] text-flame1 mb-3">

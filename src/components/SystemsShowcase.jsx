@@ -47,7 +47,7 @@ export default function SystemsShowcase({ id }) {
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                 style={{ objectPosition: s.pos }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e3a]/85 via-[#0a1e3a]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#001b38]/85 via-[#001b38]/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
                 <h3 className="font-display uppercase text-[19px] sm:text-[22px] leading-tight tracking-wide !text-white">
                   {s.label}

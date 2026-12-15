@@ -6,7 +6,7 @@ import { smokeManagementImages } from "../../data/systemImages";
 import { useLanguage } from "../../context/LanguageContext";
 import useSystemImages from "../../hooks/useSystemImages";
 import { systemsPages, systemImageCaptionsAr } from "../../i18n/pagesAr";
-import smokeFan from "../../assets/hero/smoke-fan.jpg";
+import smokeFan from "../../assets/page-headers/systems/smoke-management.jpg";
 
 
 export default function SmokeManagement() {
@@ -23,6 +23,7 @@ export default function SmokeManagement() {
     <>
       <PageHeader
         image={smokeFan}
+        brandBg
         eyebrow={tx("pages.systems.smokeManagement.systems_solutions", lang, "Systems & Solutions", "الأنظمة والحلول")}
         eyebrowClassName="!text-[16px] sm:!text-[17px] !font-extrabold"
         title={tx("pages.systems.smokeManagement.title", lang, "Smoke Management", ar.title)}

@@ -76,7 +76,7 @@ export default function CertificationsGrid() {
           return (
             <div
               key={c.num}
-              className="group relative bg-white border border-ink/[.08] rounded-md overflow-hidden flex flex-col transition-all duration-300 hover:border-flame1/40 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(238,108,47,.35)]"
+              className="group relative bg-white border border-ink/[.08] rounded-md overflow-hidden flex flex-col transition-all duration-300 hover:border-flame1/40 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(200,22,29,.35)]"
             >
               {c.image ? (
                 <button

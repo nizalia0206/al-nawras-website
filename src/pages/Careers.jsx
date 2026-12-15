@@ -226,8 +226,8 @@ export default function Careers() {
                   <label>{tx("pages.careers.cv", lang, "CV / Resume * (PDF or Word, max 5 MB)", "السيرة الذاتية * (PDF أو Word، بحد أقصى 5 ميغابايت)")}</label>
                   <input type="file" name="cv" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
                 </div>
-                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
-                {applyError && <p style={{ color: "#c8390b", fontSize: 13.5, fontWeight: 600, margin: "0 0 14px" }}>{applyError}</p>}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", insetInlineStart: 0, top: 0, clipPath: "inset(50%)", overflow: "hidden", whiteSpace: "nowrap", pointerEvents: "none", width: 1, height: 1, opacity: 0 }} />
+                {applyError && <p style={{ color: "#9e1016", fontSize: 13.5, fontWeight: 600, margin: "0 0 14px" }}>{applyError}</p>}
                 <button type="submit" className="btn btn-primary btn-block" disabled={sending}>
                   {sending
                     ? tx("pages.careers.sending", lang, "Sending…", "جارٍ الإرسال…")

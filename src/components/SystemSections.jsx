@@ -31,7 +31,7 @@ export default function SystemSections({ sections, system }) {
           {sections.map((s) => (
             <article
               key={s.title}
-              className="group bg-white border border-ink/[.08] rounded-xl overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-flame1/40 hover:shadow-[0_24px_48px_-24px_rgba(19,28,51,.25)]"
+              className="group bg-white border border-ink/[.08] rounded-xl overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-flame1/40 hover:shadow-[0_24px_48px_-24px_rgba(16,35,63,.25)]"
             >
               <div className="aspect-square bg-white flex items-center justify-center p-6 sm:p-8">
                 <img

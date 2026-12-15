@@ -32,19 +32,19 @@
   transform-style: preserve-3d;
   transition: transform 0.45s var(--tilt-ease), box-shadow 0.45s var(--tilt-ease), border-color 0.3s ease;
   box-shadow:
-    0 1px 2px rgba(10, 20, 40, 0.04),
-    0 6px 16px rgba(10, 20, 40, 0.05);
+    0 1px 2px rgba(0, 27, 56, 0.04),
+    0 6px 16px rgba(0, 27, 56, 0.05);
   will-change: transform;
 }
 
 .product-card.is-hovering {
   transition: transform 0.08s linear, box-shadow 0.25s ease;
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0) scale(1.015);
-  border-color: rgba(226, 88, 15, 0.35);
+  border-color: rgba(200, 22, 29, 0.35);
   box-shadow:
-    0 1px 2px rgba(10, 20, 40, 0.05),
-    0 10px 20px -6px rgba(226, 88, 15, 0.18),
-    0 34px 54px -18px rgba(226, 88, 15, 0.3);
+    0 1px 2px rgba(0, 27, 56, 0.05),
+    0 10px 20px -6px rgba(200, 22, 29, 0.18),
+    0 34px 54px -18px rgba(200, 22, 29, 0.3);
 }
 
 .product-card .card-accent-line {
@@ -63,7 +63,7 @@
   z-index: 2;
   transform: translate(-50%, 10px);
   opacity: 0;
-  background: rgba(10, 20, 40, 0.88);
+  background: rgba(0, 27, 56, 0.88);
   backdrop-filter: blur(6px);
   color: #fff;
   font-size: 11.5px;
@@ -142,7 +142,7 @@
   top: 12px;
   left: 12px;
   z-index: 2;
-  background: rgba(10, 20, 40, 0.82);
+  background: rgba(0, 27, 56, 0.82);
   backdrop-filter: blur(6px);
   color: #fff;
   font-size: 10.5px;
@@ -151,7 +151,7 @@
   border-radius: 100px;
   letter-spacing: 0.03em;
   transform: translateZ(36px);
-  box-shadow: 0 4px 10px rgba(10, 20, 40, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 27, 56, 0.25);
 }
 
 .product-card .body {
@@ -222,22 +222,22 @@
   border: none;
   overflow: hidden;
   transition: background 0.2s ease, transform 0.2s var(--tilt-ease), box-shadow 0.2s ease;
-  box-shadow: 0 2px 6px rgba(10, 20, 40, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 27, 56, 0.2);
 }
 .product-card .add-btn svg { width: 17px; height: 17px; position: relative; z-index: 1; transition: transform 0.25s ease; }
 .product-card .add-btn:hover {
   background: var(--flame-500);
   transform: scale(1.08) translateY(-1px);
-  box-shadow: 0 6px 16px rgba(226, 88, 15, 0.38);
+  box-shadow: 0 6px 16px rgba(200, 22, 29, 0.38);
 }
 .product-card .add-btn:active { transform: scale(0.94); }
 .product-card .add-btn:hover svg { transform: rotate(90deg); }
 
 /* Success pulse when item is added */
 @keyframes add-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(226, 88, 15, 0.45); }
-  70% { box-shadow: 0 0 0 14px rgba(226, 88, 15, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(226, 88, 15, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(200, 22, 29, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(200, 22, 29, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 22, 29, 0); }
 }
 .product-card .add-btn.pulsing { animation: add-pulse 0.6s var(--tilt-ease); }
 
@@ -262,25 +262,25 @@
   overflow: hidden;
   background: #ffffff;
   box-shadow:
-    0 1px 2px rgba(10,20,40,0.05),
-    0 30px 60px -24px rgba(10,20,40,0.28);
+    0 1px 2px rgba(0,27,56,0.05),
+    0 30px 60px -24px rgba(0,27,56,0.28);
   border: 1px solid var(--line);
   transition: box-shadow 0.4s var(--tilt-ease);
 }
 .gallery-main:hover {
   box-shadow:
-    0 1px 2px rgba(10,20,40,0.06),
-    0 36px 70px -22px rgba(10,20,40,0.32);
+    0 1px 2px rgba(0,27,56,0.06),
+    0 36px 70px -22px rgba(0,27,56,0.32);
 }
 
 .btn.btn-primary { transition: transform 0.2s var(--tilt-ease), box-shadow 0.2s ease; }
-.btn.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -6px rgba(10, 20, 40, 0.25); }
+.btn.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -6px rgba(0, 27, 56, 0.25); }
 .gallery-main::after {
   content: "";
   position: absolute;
   left: 50%; bottom: 4%;
   width: 55%; height: 12%;
-  background: radial-gradient(closest-side, rgba(10,20,40,0.20), transparent 75%);
+  background: radial-gradient(closest-side, rgba(0,27,56,0.20), transparent 75%);
   transform: translateX(-50%);
   filter: blur(3px);
 }
@@ -288,7 +288,7 @@
   position: relative;
   z-index: 1;
   transition: transform 0.5s var(--tilt-ease);
-  filter: drop-shadow(0 20px 24px rgba(10,20,40,0.16));
+  filter: drop-shadow(0 20px 24px rgba(0,27,56,0.16));
 }
 .gallery-main:hover img { transform: scale(1.035); }
 
@@ -297,10 +297,10 @@
 }
 .gallery-thumbs button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(10,20,40,0.14);
+  box-shadow: 0 8px 16px rgba(0,27,56,0.14);
 }
 .gallery-thumbs button.active {
-  box-shadow: 0 6px 14px rgba(226,88,15,0.22);
+  box-shadow: 0 6px 14px rgba(200,22,29,0.22);
 }
 
 /* ---------------------------------------------------------

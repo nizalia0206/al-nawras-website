@@ -171,11 +171,12 @@ export default function Header({ overlayOnHero = false }) {
             <Logo
               light={overlay}
               sizeClasses={
+                // the official logo carries its tagline row, so it gets a little more height
                 overlay
-                  ? "h-11 sm:h-12 md:h-[52px] xl:h-[64px] 2xl:h-[76px]"
+                  ? "h-12 sm:h-14 md:h-[60px] xl:h-[82px] 2xl:h-[94px]"
                   : shrink
-                  ? "h-11 sm:h-12 md:h-[46px] xl:h-[48px] 2xl:h-[52px]"
-                  : "h-11 sm:h-12 md:h-[52px] xl:h-[60px] 2xl:h-[70px]"
+                  ? "h-12 sm:h-14 md:h-[54px] xl:h-[60px] 2xl:h-[64px]"
+                  : "h-12 sm:h-14 md:h-[60px] xl:h-[78px] 2xl:h-[88px]"
               }
             />
           </Link>
@@ -213,9 +214,9 @@ export default function Header({ overlayOnHero = false }) {
                     <div
                       className={`absolute top-full ${
                         item.wide
-                          ? `${idx >= 3 ? "right-0" : "left-1/2 -translate-x-1/2"} min-w-[640px] xl:min-w-[720px] grid grid-cols-2 lg:grid-cols-3 gap-1.5 max-h-[min(70vh,620px)] overflow-y-auto`
+                          ? `${idx >= 3 ? "right-0 rtl:right-auto rtl:left-0" : "left-1/2 -translate-x-1/2"} min-w-[640px] xl:min-w-[720px] grid grid-cols-2 lg:grid-cols-3 gap-1.5 max-h-[min(70vh,620px)] overflow-y-auto`
                           : idx >= 3
-                          ? "right-0 min-w-[340px]"
+                          ? "right-0 rtl:right-auto rtl:left-0 min-w-[340px]"
                           : "left-1/2 -translate-x-1/2 min-w-[340px]"
                       } bg-white border border-ink/[.08] rounded-md shadow-[0_30px_60px_-20px_rgba(0,0,0,.15)] p-3 transition-all duration-300 ${
                         openIdx === idx ? "opacity-100 pointer-events-auto translate-y-0" : "opacity-0 pointer-events-none -translate-y-2"
@@ -331,7 +332,7 @@ export default function Header({ overlayOnHero = false }) {
         }`}
       >
         <div className="flex justify-between items-center px-5 py-4 border-b border-ink/[.08]">
-          <Logo size={48} />
+          <Logo size={56} />
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <button

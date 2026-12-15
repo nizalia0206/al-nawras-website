@@ -17,7 +17,7 @@ export default function WhatsAppButton() {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       aria-label="Chat with Al Nawras on WhatsApp"
-      className="fixed z-40 flex items-center gap-2 rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.65)] transition-all duration-300 hover:shadow-[0_14px_36px_-6px_rgba(37,211,102,0.8)] hover:scale-105"
+      className="fixed z-40 flex items-center gap-2 rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(0,27,56,.45)] transition-all duration-300 hover:shadow-[0_14px_28px_-10px_rgba(0,27,56,.5)] hover:scale-105"
       style={{ right: "24px", bottom: "24px", padding: hovered ? "12px 18px 12px 14px" : "14px" }}
     >
       <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">

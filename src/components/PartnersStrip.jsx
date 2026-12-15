@@ -131,7 +131,7 @@ export default function PartnersStrip() {
   };
 
   const arrowCls =
-    "partners-arrow absolute top-1/2 -translate-y-1/2 z-[2] h-10 w-10 flex items-center justify-center rounded-full bg-white text-ink border border-ink/10 shadow-[0_10px_24px_-10px_rgba(19,28,51,.35)] transition-colors duration-300 hover:bg-flame1 hover:text-white hover:border-flame1";
+    "partners-arrow absolute top-1/2 -translate-y-1/2 z-[2] h-10 w-10 flex items-center justify-center rounded-full bg-white text-ink border border-ink/10 shadow-[0_10px_24px_-10px_rgba(16,35,63,.35)] transition-colors duration-300 hover:bg-flame1 hover:text-white hover:border-flame1";
 
   return (
     <section aria-label={t("brands.eyebrow")} className="bg-white border-b border-ink/[.08]">

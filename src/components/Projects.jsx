@@ -30,7 +30,7 @@ export default function Projects() {
             return (
               <div
                 key={p.title}
-                className={`group relative overflow-hidden rounded-md border border-white/[.08] text-white p-7 flex flex-col min-h-[220px] bg-gradient-to-br ${p.grad} transition-all duration-300 hover:border-flame1/50 hover:-translate-y-1 hover:shadow-[0_22px_46px_-16px_rgba(238,108,47,.55)]`}
+                className={`group relative overflow-hidden rounded-md border border-white/[.08] text-white p-7 flex flex-col min-h-[220px] bg-gradient-to-br ${p.grad} transition-all duration-300 hover:border-flame1/50 hover:-translate-y-1 hover:shadow-[0_22px_46px_-16px_rgba(200,22,29,.55)]`}
               >
                 <span className="text-[11px] font-semibold uppercase tracking-[.12em] text-flame2 mb-3">
                   {ar?.tag || p.tag}

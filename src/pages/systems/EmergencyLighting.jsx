@@ -6,7 +6,7 @@ import { emergencyLightImages } from "../../data/systemImages";
 import { useLanguage } from "../../context/LanguageContext";
 import useSystemImages from "../../hooks/useSystemImages";
 import { systemsPages, systemImageCaptionsAr } from "../../i18n/pagesAr";
-import emergencyLightEnv from "../../assets/hero/emergency-light-env.png";
+import emergencyLightEnv from "../../assets/page-headers/systems/emergency-lighting.jpg";
 
 export default function EmergencyLighting() {
   const { lang } = useLanguage();
@@ -28,6 +28,7 @@ export default function EmergencyLighting() {
     <>
       <PageHeader
         image={emergencyLightEnv}
+        brandBg
         eyebrow={tx("pages.systems.emergencyLighting.systems_solutions", lang, "Systems & Solutions", "الأنظمة والحلول")}
         eyebrowClassName="!text-[16px] sm:!text-[17px] !font-extrabold"
         title={tx("pages.systems.emergencyLighting.title", lang, "Emergency Lighting", ar.title)}

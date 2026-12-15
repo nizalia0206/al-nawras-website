@@ -57,7 +57,7 @@ export default function About() {
         </div>
 
         {/* stats */}
-        <div className="flex flex-wrap mt-16 md:mt-20 pt-10 border-t border-ink/[.08]">
+        <div className="stats-grid flex flex-wrap mt-16 md:mt-20 pt-10 border-t border-ink/[.08]">
           <Counter theme="light" target={Number(site.stat_projects)} suffix="+" label={t("about.statProjects")} />
           <Counter theme="light" target={Number(site.stat_years)} suffix="+" label={t("about.statYears")} />
           <Counter theme="light" target={Number(site.stat_offices)} suffix="" label={t("about.statOffices")} />
