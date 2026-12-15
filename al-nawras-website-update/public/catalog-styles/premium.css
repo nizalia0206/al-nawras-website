@@ -1,0 +1,84 @@
+/* =========================================================================
+   PREMIUM FINISH — catalog-styled pages (Products, Product detail, Projects,
+   Careers, Contact). Loaded after the other catalog sheets.
+   Visual only: no layout, content or behaviour changes.
+   ========================================================================= */
+
+/* headings in the logo's typeface, navy */
+.catalog-scope h1, .catalog-scope h2, .catalog-scope h3, .catalog-scope h4,
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.012em; }
+
+/* ---------- buttons: solid colours, crisp shadows, no glow ---------- */
+.btn { font-weight: 600; letter-spacing: .01em; }
+.btn-primary {
+  background: var(--flame-500);
+  box-shadow: 0 6px 16px -8px rgba(158, 16, 22, .6);
+}
+.btn-primary:hover {
+  background: var(--flame-600);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -10px rgba(158, 16, 22, .7);
+}
+
+/* ---------- product cards: calm lift instead of 3D tilt + glare ---------- */
+.product-card {
+  transform: none !important;
+  border-radius: 14px;
+  background: #fff;
+  border-color: rgba(0, 27, 56, .08);
+  box-shadow: 0 1px 2px rgba(0, 27, 56, .04), 0 10px 24px -20px rgba(0, 27, 56, .35);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease !important;
+}
+.product-card.is-hovering,
+.product-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(0, 42, 84, .2);
+  box-shadow: 0 2px 4px rgba(0, 27, 56, .05), 0 24px 40px -24px rgba(0, 27, 56, .45);
+}
+.product-card::before, .product-card::after { display: none; }       /* glare sweep */
+.product-card .card-accent-line { background: var(--flame-500); height: 2px; }
+.product-card .thumb img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.product-card.is-hovering .thumb img { transform: scale(1.03); }
+.product-card h3, .product-card h4 { font-weight: 600; color: var(--navy-900); }
+.product-card .cat-chip { letter-spacing: .08em; }
+
+/* "Get Quote" on every card: a quiet outline button — red stays for the
+   page's main call to action instead of being repeated 200 times */
+.product-card .btn-flame {
+  background: transparent;
+  color: var(--navy-900);
+  border: 1px solid rgba(0, 42, 84, .22);
+  box-shadow: none;
+}
+.product-card .btn-flame::after { content: "→"; font-weight: 600; transition: transform .25s ease; }
+.product-card .btn-flame:hover,
+.product-card.is-hovering .btn-flame {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+.product-card .btn-flame:hover::after { transform: translateX(3px); }
+html[dir="rtl"] .product-card .btn-flame::after { content: "←"; }
+
+/* ---------- project & generic cards ---------- */
+.project-card, .value-card, .benefit-card, .job-card, .contact-card, .info-card {
+  border-radius: 14px;
+}
+.project-card { box-shadow: 0 1px 2px rgba(0, 27, 56, .04), 0 10px 24px -20px rgba(0, 27, 56, .35); }
+
+/* ---------- filters, chips, inputs ---------- */
+.brand-chip { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.brand-chip:hover { transform: translateY(-1px); }
+input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--navy-700) !important;
+  box-shadow: 0 0 0 3px rgba(0, 42, 84, .12) !important;
+}
+.search-bar:focus-within { box-shadow: 0 0 0 3px rgba(255, 255, 255, .25), 0 14px 34px -14px rgba(16, 35, 63, .45); }
+.search-bar input:focus { box-shadow: none !important; }
+
+/* ---------- right-to-left (Arabic): dropdowns open toward the page, not off it ---------- */
+html[dir="rtl"] .cdd-menu.cdd-align-right { right: auto; left: 0; transform-origin: top left; }

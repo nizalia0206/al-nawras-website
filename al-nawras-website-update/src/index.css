@@ -1,0 +1,777 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --ease: cubic-bezier(.22,.9,.32,1);
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink font-body antialiased; overflow-x: hidden; }
+::selection { background: #c8161d; color: #fff; }
+
+.display { @apply font-display uppercase tracking-wide; }
+
+/* Hard failsafe: guarantee the mobile hamburger never shows on desktop widths,
+   regardless of Tailwind class generation/caching. Mobile drawer still opens
+   below 1280px via the xl:hidden Tailwind class on the same button. */
+@media (min-width: 1280px) {
+  .mobile-menu-toggle { display: none !important; }
+}
+
+/* ===== Arabic language support ===== */
+html.lang-ar body,
+html.lang-ar .font-body {
+  font-family: 'Cairo', 'Inter', sans-serif;
+}
+html.lang-ar .font-display,
+html.lang-ar .display {
+  font-family: 'Cairo', 'Montserrat', sans-serif;
+  letter-spacing: 0;
+}
+/* Arabic script has no meaningful uppercase transform */
+html.lang-ar .uppercase { text-transform: none; }
+
+/* icons, logos and numeric counters should stay LTR even inside an RTL page */
+html.lang-ar .ltr-content,
+html.lang-ar svg,
+html.lang-ar .counter-number {
+  direction: ltr;
+}
+
+/* reveal-on-scroll — disabled per client request (item 20); content now shows immediately */
+.reveal{ opacity:1; transform:none; }
+.reveal.in{ opacity:1; transform:none; }
+
+.reveal-stagger > * { opacity:1; transform:none; }
+.reveal-stagger.in > *{ opacity:1; transform:none; }
+
+.sec-eyebrow{
+  @apply flex items-center gap-[10px] text-[12.5px] tracking-[.2em] uppercase text-flame1 font-bold mb-[18px];
+}
+.sec-eyebrow::before{ content:none; }
+/* larger eyebrow for the hero slides and page banners (e.g. "Firefighting Systems").
+   These sit on photos, so the text is white with a short corporate-red dash in front
+   (small red text on a dark photo does not read well). */
+.sec-eyebrow-lg{ font-size: 15px; letter-spacing: .16em; color: #fff !important; display: inline-flex; align-items: center; gap: 12px; }
+.sec-eyebrow-lg::before{ content: "" !important; display: inline-block; width: 28px; height: 3px; border-radius: 2px; background: #c8161d; flex: none; }
+/* centred hero label wraps on phones — drop the dash there so it doesn't float on its own */
+@media (max-width: 640px){ #home .sec-eyebrow-lg::before{ display: none; } }
+@media (min-width: 768px){ .sec-eyebrow-lg{ font-size: 18px; } }
+
+/* =========================================================================
+   Section headlines (client review, all sections):
+   the section label ("About Us", "Partners", "Industries We Serve"…) is now
+   the big headline, and the supporting line under it is smaller and bold.
+   .sec-head = big label   ·   .sec-sub = supporting line
+   Plain CSS (no @apply) so it also wins inside the catalog-styled pages.
+   ========================================================================= */
+.sec-head{
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #002a54;            /* brand navy */
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+/* short corporate-red accent bar under every section headline */
+.sec-head::after{
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 12px;
+  background: #c8161d;
+  border-radius: 2px;
+}
+.sec-head-center::after{ margin-left: auto; margin-right: auto; }
+h1.sec-sub, h2.sec-sub, h3.sec-sub, p.sec-sub, .sec-sub{
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: clamp(16.5px, 1.6vw, 20px);
+  line-height: 1.45;
+  color: #10233f;
+  margin: 0;
+}
+.sec-head-center{ text-align: center; }
+.text-center .sec-head::after, [class*="text-center"] > .sec-head::after{ margin-left: auto; margin-right: auto; }
+html.lang-ar .sec-head{ font-family: 'Cairo', 'Montserrat', sans-serif; letter-spacing: 0; }
+html.lang-ar .sec-sub{ font-family: 'Cairo', 'Inter', sans-serif; }
+
+.btn{
+  @apply inline-flex items-center gap-2 px-[26px] py-3 text-[13.5px] font-semibold tracking-[.02em] rounded-full transition-all duration-300 whitespace-nowrap;
+}
+/* primary call to action: solid corporate red, crisp shadow (no glow) */
+.btn-flame{ color: #fff; background: #c8161d; box-shadow: 0 6px 16px -8px rgba(158,16,22,.6); }
+.btn-flame:hover{ background: #9e1016; transform: translateY(-1px); box-shadow: 0 10px 20px -10px rgba(158,16,22,.7); }
+.btn-ghost{ @apply border border-white/30 text-white; background: rgba(255,255,255,.04); backdrop-filter: blur(4px); }
+.btn-ghost:hover{ background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.6); }
+.btn-dark{ @apply bg-ink text-white; }
+.btn-dark:hover{ background:#000; }
+
+/* service card grid — flat cards, one can be forced "active" (orange) like the reference template */
+.svc-card{
+  @apply relative bg-white border border-ink/[.08] rounded-md p-8 flex flex-col transition-all duration-300;
+}
+.svc-card:hover{ @apply border-flame1/40 -translate-y-1 shadow-[0_20px_40px_-18px_rgba(200,22,29,.35)]; }
+.svc-card.is-active{ @apply bg-gradient-to-br from-flame1 to-ember border-transparent text-white shadow-flame; }
+.svc-card.is-active .svc-icon{ @apply text-white; }
+.svc-card.is-active .svc-desc{ @apply text-white/85; }
+.svc-card.is-active .svc-learn{ @apply text-white; }
+
+/* header mega-menu dropdown cards (About / Systems / Brands / Projects) —
+   same card language as the Systems & Solutions grid, but the darker-orange
+   "active" look triggers on hover instead of being forced on one tile */
+.nav-mega-card{
+  @apply relative flex flex-col gap-0.5 rounded-md p-4 border border-transparent transition-all duration-300;
+}
+.nav-mega-card:hover{ @apply bg-gradient-to-br from-flame1 to-ember border-transparent shadow-flame -translate-y-0.5; }
+.nav-mega-card:hover .nav-mega-icon{ @apply text-white; }
+.nav-mega-card:hover .nav-mega-title{ @apply text-white; }
+.nav-mega-card:hover .nav-mega-desc{ @apply text-white/85; }
+.nav-mega-card:hover .nav-mega-learn{ @apply text-white; }
+
+/* orange underline + glow accent, reused on Brands and Projects tiles so
+   every tile grid on the site shares the Systems & Solutions hover language */
+.accent-tile{ position: relative; overflow: hidden; }
+.accent-tile::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:3px;
+  background: linear-gradient(90deg,#c8161d,#c8161d);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.accent-tile:hover::after{ transform: scaleX(1); }
+.accent-tile:hover{
+  border-color: rgba(200,22,29,.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -18px rgba(200,22,29,.35);
+}
+/* dark-background variant (project teaser tiles) — same underline + a glow
+   suited to a dark card instead of a light one */
+.accent-tile-dark:hover{
+  border-color: rgba(200,22,29,.55);
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px -16px rgba(200,22,29,.5);
+}
+
+.arrow{ @apply w-3.5 h-3.5 transition-transform duration-300; }
+.btn:hover .arrow{ transform: translateX(3px); }
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: .55; }
+  50% { transform: scale(1.12); opacity: .85; }
+}
+
+/* expanding radar rings behind the Ask AI launcher */
+@keyframes askaiRing {
+  0% { transform: scale(1); opacity: .45; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* slow hue drift across the Ask AI glow */
+@keyframes askaiGlowShift {
+  0%, 100% { box-shadow: 0 0 22px 4px rgba(0,42,84,.55), 0 0 44px 14px rgba(27,63,110,.28); }
+  50% { box-shadow: 0 0 30px 8px rgba(27,63,110,.65), 0 0 56px 20px rgba(0,42,84,.35); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* brief white flash that rides over a slide crossfade */
+@keyframes heroFlash {
+  0% { opacity: 0; }
+  38% { opacity: .85; }
+  100% { opacity: 0; }
+}
+
+/* slow Ken Burns zoom on the active hero background image */
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+
+/* Industries sector strip — infinite sliding marquee of cards */
+.industries-marquee{
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+}
+.industries-marquee::-webkit-scrollbar{ display: none; }
+.industries-track{
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+}
+@keyframes industriesScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.industries-card{
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+  flex: 0 0 auto;
+  margin-inline-end: 22px;
+  width: 260px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(16,35,63,.08);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+.industries-card:hover{
+  transform: translateY(-6px);
+  border-color: rgba(200,22,29,.35);
+  box-shadow: 0 20px 40px -18px rgba(200,22,29,.3);
+}
+.industries-card-img{
+  height: 260px;
+  overflow: hidden;
+}
+.industries-card-img img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s var(--ease);
+}
+.industries-card:hover .industries-card-img img{ transform: scale(1.08); }
+.industries-card-label{
+  padding: 16px 18px;
+  background: #f4f6fa;
+  border-top: 1px solid rgba(16,35,63,.06);
+}
+.industries-card-label span{
+  font-family: theme('fontFamily.body');
+  font-weight: 600;
+  font-size: 14.5px;
+  color: #10233f;
+}
+
+@media (max-width: 640px){
+  .industries-card{ width: 200px; }
+  .industries-card-img{ height: 200px; }
+}
+
+/* Subpage header wave field — animated converging lines behind PageHeader */
+.wavefield{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.wf-line{
+  stroke-dasharray: 3 9;
+  animation-name: wfFlow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes wfFlow {
+  to { stroke-dashoffset: -480; }
+}
+@media (prefers-reduced-motion: reduce){
+  .wf-line{ animation: none; }
+}
+
+/* Hide the scrollbar on the horizontally-scrollable main nav (mobile/tablet)
+   while keeping it scrollable — the nav never wraps, so the header height
+   (and therefore the hero's top padding) stays constant at every width. */
+.nav-scroll{
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.nav-scroll::-webkit-scrollbar{
+  display: none;
+}
+
+
+/* ===== Footer brand-partners strip — endless sliding logo row ===== */
+.partners-marquee{
+  --k: 1.45;                    /* logo size multiplier (reduced on small screens) */
+  --gap: 120px;
+  position: relative;
+  overflow: hidden;
+  /* soft fade at both edges so logos glide in/out instead of being clipped */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.partners-track{
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: partnersScroll 55s linear infinite;
+  will-change: transform;
+}
+/* Pause while the visitor is hovering/pressing or keyboard-focusing a logo */
+.partners-marquee:hover .partners-track,
+.partners-marquee:active .partners-track,
+.partners-marquee:focus-within .partners-track{ animation-play-state: paused; }
+@keyframes partnersScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }   /* two identical lists => seamless loop */
+}
+/* padding-right == gap, so both lists are exactly the same width and the
+   -50% shift lands precisely on the start of the second list */
+.partners-list{
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--gap);
+  padding: 0 var(--gap) 0 0;
+  margin: 0;
+  list-style: none;
+}
+.partners-item{ flex: 0 0 auto; }
+.partners-link{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(64px * var(--k));
+  padding: 8px 0;
+  opacity: .92;
+  transition: transform .3s var(--ease), opacity .3s var(--ease), filter .3s var(--ease);
+}
+.partners-link:hover,
+.partners-link:focus-visible{ opacity: 1; transform: scale(1.08); }
+.partners-link:focus-visible{ outline: 2px solid #c8161d; outline-offset: 6px; border-radius: 4px; }
+/* each logo sets its own height via --h so wide wordmarks and compact marks
+   carry a similar visual weight */
+.partners-img{
+  display: block;
+  height: calc(var(--h, 40) * 1px * var(--k));
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.partners-wordmark{
+  font-family: theme('fontFamily.display');
+  font-size: calc(22px * var(--k));
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #10233f;
+}
+@media (max-width: 640px){
+  .partners-marquee{ --k: 1.05; --gap: 64px; }
+  .partners-track{ animation-duration: 38s; }
+}
+/* Accessibility: no motion => a static, wrapped row showing each partner once */
+@media (prefers-reduced-motion: reduce){
+  .partners-marquee{ -webkit-mask-image: none; mask-image: none; }
+  .partners-track{ animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding: 0 24px; }
+  .partners-list{ flex-wrap: wrap; justify-content: center; gap: 28px var(--gap); padding: 0; }
+  .partners-list[aria-hidden="true"],
+  .partners-item[aria-hidden="true"]{ display: none; }
+}
+
+/* Partners strip is now a real horizontal scroller (arrows / drag / swipe),
+   auto-slid from JS instead of the CSS keyframe loop above. */
+.partners-scroller{
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+.partners-scroller::-webkit-scrollbar{ display: none; }
+.partners-scroller:active{ cursor: grabbing; }
+.partners-scroller .partners-track{ animation: none !important; }
+.partners-scroller .partners-img{ pointer-events: none; }
+@media (max-width: 640px){ .partners-arrow{ display: none; } }
+@media (prefers-reduced-motion: reduce){
+  .partners-scroller{ -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+  .partners-scroller .partners-track{ width: max-content; flex-wrap: nowrap; padding: 0; }
+  .partners-scroller .partners-list{ flex-wrap: nowrap; gap: var(--gap); padding: 0 var(--gap) 0 0; }
+  .partners-scroller .partners-list[aria-hidden="true"],
+  .partners-scroller .partners-item[aria-hidden="true"]{ display: block; }
+  .partners-scroller .partners-item{ list-style: none; }
+}
+
+/* =========================================================================
+   Systems & Solutions — product-style picture cards
+   Same card as the Brands / Products page (3D-tilt tile, square white
+   thumbnail, brand tag, category chip, 2-line title/description, dashed
+   divider + Get Quote, orange accent line). Scoped to .sys-card so it never
+   touches the rest of the Tailwind site; the catalog stylesheets are only
+   loaded on the catalog routes, so the look is reproduced here.
+   ========================================================================= */
+.sys-grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+/* auto-fill (not auto-fit) keeps every card the same size as a full row, so a
+   group of 2–3 pictures doesn't stretch across the page. */
+/* 5 cards: one even row on desktop rather than 4 + 1 orphan */
+@media (min-width: 1100px) {
+  .sys-grid[data-count="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.sys-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --sc-radius: 18px;
+  --sc-line: #e1e7ef;
+  --sc-navy: #002a54;
+  --sc-slate: #64758a;
+  --sc-flame: #c8161d;
+  --sc-flame-dark: #9e1016;
+  --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  cursor: pointer;
+  text-align: start;
+  border-radius: var(--sc-radius);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
+  border: 1px solid var(--sc-line);
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--sc-ease), box-shadow 0.45s var(--sc-ease), border-color 0.3s ease;
+  box-shadow: 0 1px 2px rgba(0, 27, 56, 0.04), 0 6px 16px rgba(0, 27, 56, 0.05);
+  will-change: transform;
+}
+.sys-card:focus-visible { outline: 3px solid #c8161d; outline-offset: 2px; }
+.sys-card.is-hovering {
+  transition: transform 0.08s linear, box-shadow 0.25s ease;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0) scale(1.015);
+  border-color: rgba(200, 22, 29, 0.35);
+  box-shadow:
+    0 1px 2px rgba(0, 27, 56, 0.05),
+    0 10px 20px -6px rgba(200, 22, 29, 0.18),
+    0 34px 54px -18px rgba(200, 22, 29, 0.3);
+}
+
+/* glare that follows the cursor */
+.sys-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(480px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 32%, transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  mix-blend-mode: overlay;
+}
+.sys-card.is-hovering::before { opacity: 1; }
+
+.sys-card .card-accent-line {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  border-radius: 0 0 var(--sc-radius) var(--sc-radius);
+  background: linear-gradient(90deg, #c8161d, #c8161d);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s var(--sc-ease);
+  z-index: 3; pointer-events: none;
+}
+.sys-card.is-hovering .card-accent-line { transform: scaleX(1); }
+
+/* square white image stage */
+.sys-card .thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  overflow: hidden;
+  border-radius: var(--sc-radius) var(--sc-radius) 0 0;
+  transform-style: preserve-3d;
+}
+.sys-card .thumb img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+  transform: translateZ(38px) scale(1);
+  transition: transform 0.45s var(--sc-ease);
+}
+.sys-card.is-hovering .thumb img { transform: translateZ(64px) scale(1.07); }
+
+.sys-card .supplier-tag {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  background: rgba(0, 27, 56, 0.82);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+  transform: translateZ(36px);
+  box-shadow: 0 4px 10px rgba(0, 27, 56, 0.25);
+}
+.sys-card .quick-view {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 2;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  background: rgba(0, 27, 56, 0.88);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 8px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, transform 0.3s var(--sc-ease);
+  pointer-events: none;
+}
+.sys-card.is-hovering .quick-view { opacity: 1; transform: translate(-50%, 0); }
+
+.sys-card .body {
+  position: relative;
+  z-index: 2;
+  padding: 17px 17px 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  transform: translateZ(14px);
+}
+.sys-card .cat-chip {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--sc-flame-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sys-card h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.36;
+  min-height: 41px;
+  color: var(--sc-navy);
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sys-card .short {
+  font-size: 12.5px;
+  color: var(--sc-slate);
+  line-height: 1.45;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sys-card .price-row {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--sc-line);
+}
+html.lang-ar .sys-card h3 { font-family: 'Cairo', 'Inter', sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-card, .sys-card .thumb img { transition: none !important; transform: none !important; }
+  .sys-card::before { display: none; }
+}
+
+/* =========================================================================
+   Project detail header — the whole building is visible (client review)
+   The photo is the header background with a gradient over it. The header's
+   height follows the photo's own proportions (--ratio = width / height, set
+   from the loaded image), capped at 80vh; the photo is fitted with `contain`
+   and anchored to the right, and its left edge fades into the navy, so
+   nothing is ever cropped and no frame/box is visible.
+   ========================================================================= */
+.project-detail-hero.project-detail-hero--full{
+  --ratio: 1.8;
+  position: relative;
+  height: clamp(420px, calc(100vw / var(--ratio)), 80vh);
+  min-height: 0;
+  padding: 0 0 36px;
+  background: #001b38;
+  background-image: none;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.project-detail-hero--full .project-detail-hero-bg{
+  position: absolute;
+  inset: -60px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) saturate(1.15) brightness(.85);
+  transform: scale(1.12);
+  z-index: 0;
+}
+.project-detail-hero-photo{
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: right center;
+  z-index: 0;
+  /* several project photos have a thin light frame baked into the file —
+     a tiny zoom pushes it just outside the header so only the building shows */
+  transform: scale(1.06);
+  transform-origin: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+}
+html.lang-ar .project-detail-hero-photo{
+  right: auto; left: 0; object-position: left center;
+  -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 22%);
+          mask-image: linear-gradient(270deg, transparent 0, #000 22%);
+}
+.project-detail-hero--full .project-detail-hero-scrim{
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(0,27,56,.85) 0%, rgba(0,27,56,.45) 38%, rgba(0,27,56,0) 65%),
+    linear-gradient(180deg, rgba(0,27,56,0) 55%, rgba(0,27,56,.75) 100%);
+}
+html.lang-ar .project-detail-hero--full .project-detail-hero-scrim{
+  background:
+    linear-gradient(270deg, rgba(0,27,56,.85) 0%, rgba(0,27,56,.45) 38%, rgba(0,27,56,0) 65%),
+    linear-gradient(180deg, rgba(0,27,56,0) 55%, rgba(0,27,56,.75) 100%);
+}
+.project-detail-hero--full .project-detail-hero-inner{ position: relative; z-index: 1; }
+.project-detail-hero--full .project-detail-hero-inner h1{ margin-top: 10px; text-shadow: 0 2px 16px rgba(0,0,0,.45); }
+@media (max-width: 640px){
+  .project-detail-hero.project-detail-hero--full{ height: clamp(360px, calc(100vw / var(--ratio) + 140px), 85vh); }
+}
+
+/* =========================================================================
+   Page banners with the official AL NAWRAS section backgrounds
+   (Systems & Solutions and Partner pages). Height follows the picture's own
+   proportions (--ratio = width / height, set from the loaded image) so the
+   artwork is shown as designed; capped so very tall pictures stay compact.
+   ========================================================================= */
+.page-header-brand{
+  height: clamp(400px, calc(100vw / var(--ratio, 2.4)), min(620px, 78vh));
+}
+@media (max-width: 767px){
+  .page-header-brand{ height: auto; min-height: 380px; }
+}
+
+
+/* =========================================================================
+   PREMIUM FINISH (Dec 2026)
+   A single, consistent layer of detail on top of the brand palette:
+   type rendering, focus states, card and image treatment, carousels and
+   the hero tab bar. Layout, content and behaviour are unchanged.
+   ========================================================================= */
+
+/* --- no sideways scrolling, ever (clip keeps sticky headers working) ------- */
+html, body{ overflow-x: clip; }
+
+/* --- type rendering -------------------------------------------------------- */
+html{ -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body{ -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.font-display{ letter-spacing: -0.005em; }
+.font-display.uppercase{ letter-spacing: .01em; }
+::selection{ background: #002a54; color: #fff; }
+
+/* section headline: Montserrat ExtraBold, slightly tighter and calmer */
+.sec-head{ font-weight: 800; letter-spacing: .005em; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; }
+h1.sec-sub, h2.sec-sub, h3.sec-sub, p.sec-sub, .sec-sub{ font-weight: 600; color: #10233f; font-size: clamp(16px, 1.45vw, 19px); }
+
+/* keyboard focus: clear and on-brand everywhere */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible{
+  outline: 2px solid #c8161d; outline-offset: 3px; border-radius: 6px;
+}
+
+/* --- hero tab bar (home): clean white strip, navy text, red progress -------- */
+#home .border-t.bg-white\/85{ background: #fff; box-shadow: 0 -1px 0 rgba(0,27,56,.06), 0 8px 24px -18px rgba(0,27,56,.35); }
+#home .border-t.bg-white\/85 button span.text-\[13\.5px\]{ font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; letter-spacing: .005em; }
+html.lang-ar #home .border-t.bg-white\/85 button span.text-\[13\.5px\]{ font-family: 'Cairo', 'Inter', sans-serif; }
+
+/* --- cards: one radius, one border, one shadow, gentle lift ----------------- */
+.svc-card, .industries-card, .sys-card, .rounded-md.border.border-ink\/\[\.08\]{
+  border-radius: 14px;
+}
+.industries-card{
+  border: 1px solid rgba(0,27,56,.08);
+  box-shadow: 0 1px 2px rgba(0,27,56,.04), 0 10px 24px -18px rgba(0,27,56,.35);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.industries-card:hover{
+  transform: translateY(-4px);
+  border-color: rgba(0,42,84,.18);
+  box-shadow: 0 2px 4px rgba(0,27,56,.05), 0 22px 40px -22px rgba(0,27,56,.45);
+}
+.industries-card-img img{ transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.industries-card:hover .industries-card-img img{ transform: scale(1.04); }
+.industries-card-label span{ font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; color: #10233f; }
+html.lang-ar .industries-card-label span{ font-family: 'Cairo', 'Inter', sans-serif; }
+
+/* --- carousels: soft fade at both edges instead of a hard cut --------------- */
+.industries-marquee, .partners-scroller{
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+/* --- partner logos: calm and uniform, full colour on hover ------------------ */
+.partners-img{ filter: grayscale(1) contrast(.9); opacity: .62; transition: filter .35s ease, opacity .35s ease, transform .35s ease; }
+.partners-link:hover .partners-img, .partners-link:focus-visible .partners-img{ filter: none; opacity: 1; transform: translateY(-2px); }
+.partners-wordmark{ font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 700; color: #4a505c; letter-spacing: .02em; }
+.partners-arrow{ height: 36px !important; width: 36px !important; }
+
+/* --- About stats: four equal columns across the content width ------------- */
+.stats-grid{ display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)); }
+.stats-grid > *{ margin: 0 !important; padding: 6px 28px 4px !important; border-right: 0 !important; border-left: 1px solid rgba(0,27,56,.1); }
+.stats-grid > *:first-child{ border-left: 0; padding-left: 0 !important; }
+.stats-grid .font-display{ font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); color: #002a54; letter-spacing: -0.02em; }
+html.lang-ar .stats-grid > *{ border-left: 0; border-right: 1px solid rgba(0,27,56,.1) !important; }
+html.lang-ar .stats-grid > *:first-child{ border-right: 0 !important; padding-right: 0 !important; padding-left: 28px !important; }
+@media (max-width: 767px){
+  .stats-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 26px; }
+  .stats-grid > *:nth-child(odd){ border-left: 0; padding-left: 0 !important; }
+  html.lang-ar .stats-grid > *:nth-child(odd){ border-right: 0 !important; padding-right: 0 !important; }
+}
+
+/* --- images inside cards never flash a grey box while loading -------------- */
+img{ background-color: transparent; }
+
+/* --- motion: honour reduced-motion everywhere ------------------------------ */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
